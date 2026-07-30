@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- Premium Gold Gradient for Calligraphy -->
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a8123" />
+      <stop offset="30%" stop-color="#979E35" />
+      <stop offset="70%" stop-color="#b5bc50" />
+      <stop offset="100%" stop-color="#8a902a" />
+    </linearGradient>
+    <!-- Soft Drop Shadow for Center Circle -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#222222" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Base Outer Circle (Dark Charcoal / Charcoal Outline) -->
+  <circle cx="100" cy="100" r="98" fill="#1C1C1D" />
+
+  <!-- Outer Ring (Green Accent background) -->
+  <circle cx="100" cy="100" r="95" fill="#4C7654" />
+
+  <!-- Text Ring Background (Cream / Bone White) -->
+  <circle cx="100" cy="100" r="90" fill="#F5F5ED" stroke="#979E35" stroke-width="1.5" />
+
+  <!-- Inner Border Line -->
+  <circle cx="100" cy="100" r="68" fill="#FFFFFF" stroke="#4C7654" stroke-width="2" filter="url(#shadow)" />
+
+  <!-- Text Paths for Curved Typography -->
+  <!-- Top path: Clockwise from Left to Right -->
+  <path id="top-text-path" d="M 25,100 A 75,75 0 0,1 175,100" fill="none" />
+  <!-- Bottom path: Counter-Clockwise from Left to Right (Makes bottom text right-side up) -->
+  <path id="bottom-text-path" d="M 13,100 A 87,87 0 0,0 187,100" fill="none" />
+
+  <!-- Curved Typography -->
+  <!-- Top Text: KOMISI AL QURAN -->
+  <text font-family="'Plus Jakarta Sans', 'Arial', sans-serif" font-size="11.5px" font-weight="800" fill="#222222" letter-spacing="2.2px">
+    <textPath href="#top-text-path" startOffset="50%" text-anchor="middle">KOMISI AL QURAN</textPath>
+  </text>
+
+  <!-- Bottom Text: AL WILDAN 4 JAKARTA SELATAN -->
+  <text font-family="'Plus Jakarta Sans', 'Arial', sans-serif" font-size="9px" font-weight="800" fill="#4C7654" letter-spacing="1.5px">
+    <textPath href="#bottom-text-path" startOffset="50%" text-anchor="middle">AL WILDAN 4 JAKARTA SELATAN</textPath>
+  </text>
+
+  <!-- Separator Dots (Gold Accent) -->
+  <circle cx="21" cy="100" r="3" fill="#979E35" />
+  <circle cx="179" cy="100" r="3" fill="#979E35" />
+
+  <!-- Center Arabic Calligraphy "الْقُرْآنُ" -->
+  <text x="100" y="114" 
+        font-family="'Amiri', 'Georgia', serif" 
+        font-size="44px" 
+        text-anchor="middle" 
+        fill="url(#goldGrad)" 
+        stroke="#4C7654" 
+        stroke-width="0.3px" 
+        font-weight="bold"
+        letter-spacing="0.5px">الْقُرْآنُ</text>
+
+  <!-- Decorative Inner Gold Ring -->
+  <circle cx="100" cy="100" r="64" fill="none" stroke="#979E35" stroke-width="0.75" stroke-dasharray="2 2" />
+</svg>

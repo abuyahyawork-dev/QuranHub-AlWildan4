@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Aplikasi Komisi Al Quran - Manajemen Halaqoh & Mutabaah Siswa Terintegrasi Spreadsheet.">
+    <title>Komisi Al Quran - Portal Halaqoh & Mutabaah</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri for Arabic text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Infographics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Header & Logo Area -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="logo-placeholder.svg" alt="Logo Komisi Al Quran" class="main-logo" id="logo-img">
+                <div class="brand-text">
+                    <h1>Komisi Al Quran</h1>
+                    <p>Sistem Mutabaah & Rapor Halaqoh Terintegrasi</p>
+                </div>
+            </div>
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="beranda-tab" id="nav-beranda">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button class="tab-btn" data-tab="profil-tab" id="nav-profil">
+                    <i class="fa-solid fa-circle-info"></i> Profil & Visi Misi
+                </button>
+                <button class="tab-btn" data-tab="guru-tab" id="nav-guru">
+                    <i class="fa-solid fa-door-open"></i> Kamar Guru
+                </button>
+                <button class="tab-btn" data-tab="wpr-tab" id="nav-wpr">
+                    <i class="fa-solid fa-table-list"></i> Rekap WPR
+                </button>
+                <button class="tab-btn" data-tab="wali-tab" id="nav-wali">
+                    <i class="fa-solid fa-user-shield"></i> Portal Wali Murid
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- App Main Container -->
+    <div class="app-container">
+
+        <!-- ==========================================
+             TAB 1: BERANDA
+             ========================================== -->
+        <section id="beranda-tab" class="tab-content active-content">
+            <!-- Hero Banner: Rotating Quran & Hadith quotes -->
+            <div class="hero-banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fa-solid fa-book-quran"></i> Nasehat Quran & Hadis</span>
+                    <div class="nasehat-slider" id="nasehat-slider">
+                        <!-- Content will rotate every 10 seconds via JS -->
+                        <div class="nasehat-item active">
+                            <p class="arabic-text">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+                            <p class="translation-text">"Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya."</p>
+                            <p class="source-text">(HR. Bukhari)</p>
+                        </div>
+                    </div>
+                    <!-- Indicator dots -->
+                    <div class="slider-dots" id="slider-dots"></div>
+                </div>
+            </div>
+
+            <!-- General Statistics Summary -->
+            <div class="dashboard-grid">
+                <!-- Visi Misi & Profil Summary (Beranda) -->
+                <div class="card card-wide bg-cream">
+                    <div class="card-header-clean">
+                        <i class="fa-solid fa-bullseye accent-green-text"></i>
+                        <h2>EduQuran Hub</h2>
+                    </div>
+                    <p class="profile-summary">
+                        Selamat datang di portal akademik <strong>Komisi Al Quran</strong>. Sistem ini mengintegrasikan mutabaah harian setoran <strong>Ziyadah</strong> dan <strong>Murojaah</strong> siswa secara real-time dari guru pengampu langsung ke lembar <strong>WPR (Weekly Progress Report)</strong> wali murid.
+                    </p>
+                    <div class="quick-links-row">
+                        <div class="quick-link-box">
+                            <span class="highlight-number" id="stats-teachers-count">15</span>
+                            <span class="highlight-label">Ustadz/ah</span>
+                        </div>
+                        <div class="quick-link-box">
+                            <span class="highlight-number" id="stats-students-count">16</span>
+                            <span class="highlight-label">Santri Aktif</span>
+                        </div>
+                        <div class="quick-link-box">
+                            <span class="highlight-number" id="stats-setoran-count">0</span>
+                            <span class="highlight-label">Setoran Hari Ini</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infographics Section -->
+                <div class="card bg-cream">
+                    <h2>Pencapaian Bacaan Siswa</h2>
+                    <p class="card-subtitle">Distribusi predikat kualitas bacaan (B, BB, BBL, BBLS)</p>
+                    <div class="chart-container">
+                        <canvas id="predicateChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card bg-cream">
+                    <h2>Rangkuman Progres Hafalan</h2>
+                    <p class="card-subtitle">Jumlah siswa berdasarkan pencapaian juz</p>
+                    <div class="chart-container">
+                        <canvas id="juzChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2: PROFIL & VISI MISI
+             ========================================== -->
+        <section id="profil-tab" class="tab-content">
+            <div class="profile-layout">
+                <div class="card bg-cream profile-main-card">
+                    <div class="profile-banner">
+                        <i class="fa-solid fa-mosque profile-icon"></i>
+                        <h2>Selayang Pandang</h2>
+                    </div>
+                    <div class="profile-text-content">
+                        <p>Komisi Al-Qur’an SMP & SMA Al-Wildan 4 Jakarta merupakan badan akademik di tingkat satuan pendidikan yang memegang mandat penuh dalam implementasi kurikulum TIC Holding serta penjaminan mutu (quality control) seluruh proses pembelajaran Al-Qur'an. Komisi Al-Qur'an berkomitmen menjadi benteng spiritual sekaligus motor penggerak lahirnya generasi penghafal Al-Qur'an yang unggul di Al Wildan 4 Jakarta.</p>
+                        <p>Di jenjang SMP dan SMA, Komisi Al-Qur’an mengawal secara ketat penerapan Tahfizh International Curriculum (TIC). Sistem ini memadukan metode pembelajaran klasikal-tradisional yang bersumber dari para ulama (talaqqi dan musyafahah) dengan manajemen modern yang terukur dan adaptif. Keberadaan komisi ini memastikan bahwa Al-Qur'an bukan sekadar materi hafalan musiman, melainkan sebuah kompetensi utama yang dikembangkan secara terstruktur.</p>
+                        <p>Melalui sistem penempatan yang objektif (placement test/grading bacaan), bimbingan berkala, hingga evaluasi berlapis, Komisi Al-Qur’an menjaga agar setiap ayat yang dihafalkan oleh siswa tertanam secara kuat (itqan), dibaca dengan fasih, dan dihiasi dengan adab yang mulia. Dengan demikian, di tengah padatnya kurikulum internasional dan nasional di Al-Wildan 4 Jakarta, mutu hafalan dan kedalaman interaksi siswa terhadap Al-Qur'an tetap berada pada standar kualitas tertinggi.</p>
+                    </div>
+                </div>
+
+                <div class="card bg-cream visimisi-card">
+                    <h2>Visi & Misi</h2>
+                    <div class="visimisi-block">
+                        <div class="visi-title">Visi</div>
+                        <p class="visi-text">"Menjadi badan penjaminan mutu pendidikan Al-Qur'an yang melahirkan hafizh/hafizhah mutqin, berpengetahuan ilmu syar'i yang luas, dan siap menjadi representasi terbaik umat di tingkat nasional maupun internasional."</p>
+                    </div>
+                    <hr class="separator">
+                    <div class="visimisi-block">
+                        <div class="visi-title">Misi</div>
+                        <ul class="misi-list">
+                            <li><i class="fa-solid fa-check accent-green-text"></i> <span><strong>Standardisasi Mutu:</strong> Menyelenggarakan pembelajaran Al-Qur'an (Tahsin & Tahfizh) yang terukur dengan metode talaqqi yang merujuk pada standar Sanad (BBLS).</span></li>
+                            <li><i class="fa-solid fa-check accent-green-text"></i> <span><strong>Pengembangan Kompetensi:</strong> Membimbing siswa agar memiliki hafalan yang kokoh (itqan) sekaligus membekali kemampuan mengajar Al-Qur'an.</span></li>
+                            <li><i class="fa-solid fa-check accent-green-text"></i> <span><strong>Sinergi Kurikulum:</strong> Menyelaraskan program tahfizh intensif dengan kurikulum internasional (Cambridge/Amerika-Eropa) dan kurikulum nasional agar berjalan seimbang.</span></li>
+                            <li><i class="fa-solid fa-check accent-green-text"></i> <span><strong>Evaluasi Berkelanjutan:</strong> Melaksanakan pengujian berkala yang objektif dan transparan melalui forum resmi seperti Lajnatul Ubur dan Examination Authority (EXOT).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: KAMAR GURU (PORTAL GURU)
+             ========================================== -->
+        <section id="guru-tab" class="tab-content">
+            <!-- LOGIN VIEW -->
+            <div id="teacher-login-area" class="login-wrapper-card card bg-cream">
+                <div class="login-header">
+                    <div class="login-lock-circle">
+                        <i class="fa-solid fa-key login-lock-icon"></i>
+                    </div>
+                    <h2>Akses Kamar Guru</h2>
+                    <p>Silakan masuk menggunakan nama pengampu dan password halaqoh Anda</p>
+                </div>
+                <div class="login-form-group">
+                    <label for="teacher-name-input"><i class="fa-solid fa-user-tie accent-green-text"></i> Nama Pengampu / Guru:</label>
+                    <div class="autocomplete-wrapper">
+                        <input type="text" id="teacher-name-input" class="form-control" placeholder="Ketik nama Anda (misal: Ryaas, Azmil...)" autocomplete="off">
+                        <!-- Autocomplete Suggestions -->
+                        <div id="autocomplete-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                    </div>
+                </div>
+                <div class="login-form-group mt-2">
+                    <label for="teacher-password-input"><i class="fa-solid fa-lock accent-green-text"></i> Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="teacher-password-input" class="form-control" placeholder="Masukkan password" autocomplete="off">
+                    </div>
+                </div>
+                <!-- Error msg display -->
+                <div id="login-error-msg" class="login-error-text" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Nama guru atau password yang Anda masukkan salah!
+                </div>
+                <button id="teacher-login-btn" class="btn btn-primary btn-full mt-3">
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk Kamar Guru
+                </button>
+            </div>
+
+            <!-- TEACHER DASHBOARD PANEL (HIDDEN BY DEFAULT) -->
+            <div id="teacher-dashboard-area" class="teacher-dashboard" style="display: none;">
+                <!-- Teacher Header Profile -->
+                <div class="teacher-header-card bg-cream">
+                    <div class="teacher-meta">
+                        <div class="teacher-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h2 id="logged-teacher-name">Nama Guru</h2>
+                            <p id="logged-teacher-halaqoh">Guru Halaqoh Ikhwan</p>
+                        </div>
+                    </div>
+                    <div class="teacher-actions">
+                        <button id="teacher-logout-btn" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid-teacher">
+                    <!-- Left Column: Student List Selection -->
+                    <div class="card bg-cream">
+                        <h3>Daftar Siswa Halaqoh</h3>
+                        <p class="card-subtitle">Pilih siswa untuk memasukkan mutabaah</p>
+                        <div class="student-select-list" id="halaqoh-students-list">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Mutabaah Form & BBLS Input -->
+                    <div class="card bg-cream" id="mutabaah-form-card">
+                        <div class="mutabaah-form-header">
+                            <div>
+                                <h3 id="active-student-name">Pilih Santri</h3>
+                                <p class="card-subtitle" id="active-student-meta">Halaqoh Aktif</p>
+                            </div>
+                            <span class="highlight-badge-yellow" id="active-student-bbls">BBLS: -</span>
+                        </div>
+
+                        <!-- Info: Mandatory 2x setoran reminder -->
+                        <div class="reminder-info-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Wajib bagi siswa melakukan <strong>2x setoran</strong> per halaqoh (Ziyadah & Murojaah).</span>
+                        </div>
+
+                        <form id="mutabaah-form" class="mutabaah-form" onsubmit="event.preventDefault();">
+                            <!-- Attendance Status & Date -->
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="date-select">Tanggal Rekap:</label>
+                                    <select id="date-select" class="form-control">
+                                        <option value="14-Apr">14 April 2026</option>
+                                        <option value="15-Apr">15 April 2026</option>
+                                        <option value="16-Apr">16 April 2026</option>
+                                        <option value="17-Apr">17 April 2026</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="attendance-select">Status Kehadiran:</label>
+                                    <select id="attendance-select" class="form-control">
+                                        <option value="Hadir">Hadir</option>
+                                        <option value="Izin">Izin</option>
+                                        <option value="Sakit">Sakit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="adab-select">Nilai Adab Hari Ini:</label>
+                                    <select id="adab-select" class="form-control">
+                                        <option value="A">Mumtaz (A)</option>
+                                        <option value="B">Jayyid Jiddan (B)</option>
+                                        <option value="C">Jayyid (C)</option>
+                                        <option value="D">Maqbul (D)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- SETORAN 1: ZIYADAH -->
+                            <div class="setoran-section">
+                                <div class="setoran-header">
+                                    <h4>1. Setoran Ziyadah (Hafalan Baru)</h4>
+                                    <label class="switch-container">
+                                        <input type="checkbox" id="ziyadah-enable" checked>
+                                        <span class="checkmark"></span> Sudah Setor
+                                    </label>
+                                </div>
+                                <div class="form-row" id="ziyadah-inputs">
+                                    <div class="form-group flex-1">
+                                        <label for="ziyadah-juz">Juz:</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" id="ziyadah-juz" class="form-control" placeholder="Pilih Juz..." autocomplete="off">
+                                            <div id="ziyadah-juz-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="ziyadah-surat">Nama Surat:</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" id="ziyadah-surat" class="form-control" placeholder="Pilih Surat..." autocomplete="off">
+                                            <div id="ziyadah-surat-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="ziyadah-ayat">Ayat:</label>
+                                        <input type="text" id="ziyadah-ayat" class="form-control" placeholder="Misal: 1-10">
+                                    </div>
+                                </div>
+                                <div class="form-row mt-2" id="ziyadah-result-row">
+                                    <div class="form-group flex-1">
+                                        <label for="ziyadah-result">Nilai Angka (0-100):</label>
+                                        <input type="number" id="ziyadah-result" class="form-control" min="0" max="100" placeholder="Contoh: 85">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- SETORAN 2: MUROJAAH -->
+                            <div class="setoran-section">
+                                <div class="setoran-header">
+                                    <h4>2. Setoran Murojaah (Hafalan Lama) / Rabth</h4>
+                                    <label class="switch-container">
+                                        <input type="checkbox" id="murojaah-enable" checked>
+                                        <span class="checkmark"></span> Sudah Setor
+                                    </label>
+                                </div>
+                                <div class="form-row" id="murojaah-inputs">
+                                    <div class="form-group flex-1">
+                                        <label for="murojaah-type">Tipe:</label>
+                                        <select id="murojaah-type" class="form-control">
+                                            <option value="Murojaah">Murojaah</option>
+                                            <option value="Rabth">Rabth</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label for="murojaah-juz">Juz:</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" id="murojaah-juz" class="form-control" placeholder="Pilih Juz..." autocomplete="off">
+                                            <div id="murojaah-juz-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="murojaah-surat">Nama Surat:</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" id="murojaah-surat" class="form-control" placeholder="Pilih Surat..." autocomplete="off">
+                                            <div id="murojaah-surat-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="murojaah-ayat">Ayat:</label>
+                                        <input type="text" id="murojaah-ayat" class="form-control" placeholder="Misal: 1-20">
+                                    </div>
+                                </div>
+                                <div class="form-row mt-2" id="murojaah-result-row">
+                                    <div class="form-group flex-1">
+                                        <label for="murojaah-result">Nilai Angka (0-100):</label>
+                                        <input type="number" id="murojaah-result" class="form-control" min="0" max="100" placeholder="Contoh: 80">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- BBLS & PREDICAT UPDATE AREA (3 MONTHS UPDATE) -->
+                            <div class="bbls-update-section">
+                                <h4>Predikat Evaluasi Pembelajaran (BBLS / 3 Bulanan)</h4>
+                                <p class="card-subtitle">Predikat kelancaran membaca santri keseluruhan</p>
+                                <div class="form-row">
+                                    <div class="form-group flex-1">
+                                        <label for="bbls-select">Predikat Kinerja:</label>
+                                        <select id="bbls-select" class="form-control">
+                                            <option value="B">B (Baik)</option>
+                                            <option value="BB">BB (Baik Benar)</option>
+                                            <option value="BBL">BBL (Baik Benar Lancar)</option>
+                                            <option value="BBLS">BBLS (Baik Benar Lancar Standar Sanad)</option>
+                                        </select>
+                                        <span class="form-helper-text">Rekomendasi update per 3 bulan sekali.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions mt-3">
+                                <button type="button" id="save-mutabaah-btn" class="btn btn-primary btn-icon">
+                                    <i class="fa-solid fa-floppy-disk"></i> Simpan Mutabaah
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TEACHER REMINDER & UTILITY SECTION -->
+                <div class="card bg-cream mt-3">
+                    <h2>Sistem Pengingat Pengisian Mutabaah</h2>
+                    <p class="card-subtitle">Daftar Guru Pengampu yang belum melengkapi laporan mutabaah harian hari ini</p>
+                    <div class="reminder-table-container">
+                        <table class="reminder-table" id="reminder-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Pengampu</th>
+                                    <th>WhatsApp</th>
+                                    <th>Email</th>
+                                    <th>Aksi Reminder</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reminder-tbody">
+                                <!-- Dynamic entries -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 4: REKAP WPR (SIMULATED SPREADSHEET)
+             ========================================== -->
+        <section id="wpr-tab" class="tab-content">
+            <!-- Simulated Spreadsheet Settings -->
+            <div class="card bg-cream mb-2">
+                <div class="settings-row">
+                    <div class="settings-group flex-3">
+                        <label for="wpr-link-input"><i class="fa-solid fa-link accent-green-text"></i> Link Spreadsheet WPR Aktif:</label>
+                        <input type="text" id="wpr-link-input" class="form-control font-monospace" value="https://docs.google.com/spreadsheets/d/1cQyUZ0iI4m0cVx0kpJWUfQsMu_r9R-SYZ2LF_CMroHo/edit" readonly>
+                    </div>
+                    <div class="settings-group flex-1 display-flex-end">
+                        <button id="sync-sheet-btn" class="btn btn-outline btn-full">
+                            <i class="fa-solid fa-arrows-rotate"></i> Sinkronisasi
+                        </button>
+                    </div>
+                </div>
+                <div class="settings-row mt-2">
+                    <div class="settings-group flex-3">
+                        <label for="webapp-url-input"><i class="fa-solid fa-cloud-arrow-up accent-green-text"></i> URL Web App Google Apps Script (Sinkronisasi Langsung):</label>
+                        <input type="text" id="webapp-url-input" class="form-control font-monospace" placeholder="Paste URL Web App hasil deploy di sini (e.g. https://script.google.com/macros/s/.../exec)">
+                    </div>
+                    <div class="settings-group flex-1 display-flex-end">
+                        <button id="save-webapp-url-btn" class="btn btn-primary btn-full">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan URL
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spreadsheet Grid -->
+            <div class="spreadsheet-container card bg-white">
+                <!-- Sheet Title Header -->
+                <div class="sheet-title-header">
+                    <div class="sheet-main-title">Pekan 8</div>
+                    <div class="sheet-date-title">13-17 April 2026</div>
+                </div>
+
+                <div class="sheet-table-wrapper">
+                    <table class="wpr-spreadsheet-table" id="wpr-spreadsheet">
+                        <thead>
+                            <!-- Merged Headers Row 1 -->
+                            <tr class="header-row-1">
+                                <th rowspan="2" class="col-num">الرقم</th>
+                                <th rowspan="2" class="col-name">الاسم</th>
+                                <th rowspan="2" class="col-grade">Grade</th>
+                                <th rowspan="2" class="col-guru">Guru Halaqah</th>
+                                <th colspan="4" class="col-daily">المتابعة اليومية (Mutabaah Harian)</th>
+                                <th colspan="2" class="col-murojaah">تحسين \ مراجعة (Murojaah)</th>
+                                <th colspan="2" class="col-hifdz">الحفظ (Hifdz/Hafalan)</th>
+                                <th rowspan="2" class="col-adab">الأدب</th>
+                            </tr>
+                            <!-- Headers Row 2 -->
+                            <tr class="header-row-2">
+                                <th class="col-day">14-Apr</th>
+                                <th class="col-day">15-Apr</th>
+                                <th class="col-day">16-Apr</th>
+                                <th class="col-day">17-Apr</th>
+                                
+                                <th class="col-detail">السورة \ الآية</th>
+                                <th class="col-result">النتيجة</th>
+                                
+                                <th class="col-detail">السورة \ الآية</th>
+                                <th class="col-result">النتيجة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wpr-tbody">
+                            <!-- Spreadsheet Rows dynamic -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 5: PORTAL WALI MURID (PEMANTAUAN)
+             ========================================== -->
+        <section id="wali-tab" class="tab-content">
+            <div class="card bg-cream mb-3 max-width-600 margin-auto text-center-mobile">
+                <h2>Portal Pemantauan Wali Murid</h2>
+                <p class="card-subtitle">Masukkan nama lengkap anak Anda untuk memantau progres hafalan dan mutabaah harian</p>
+                <div class="search-box-parent mt-2">
+                    <div class="autocomplete-wrapper">
+                        <input type="text" id="parent-student-search" class="form-control" placeholder="Ketik nama anak Anda (misal: Adio, Hamizan...)" autocomplete="off">
+                        <!-- Autocomplete Suggestions for Students -->
+                        <div id="parent-student-suggestions" class="autocomplete-dropdown" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent Student Info Display Area (Hidden by default) -->
+            <div id="parent-student-details-area" style="display: none;">
+                <div class="dashboard-grid-parent">
+                    <!-- Left Card: Profile & Latest Stats -->
+                    <div class="card bg-cream">
+                        <div class="student-profile-header">
+                            <div class="student-avatar-big">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <h2 id="parent-student-name">Nama Santri</h2>
+                                <p class="card-subtitle" id="parent-student-meta">Grade 7 - Halaqoh Ustadz Ryaas</p>
+                            </div>
+                        </div>
+                        <hr class="form-divider">
+                        <div class="info-list-parent">
+                            <div class="info-item-parent">
+                                <span class="info-label">Predikat Bacaan (BBLS):</span>
+                                <span class="highlight-badge-yellow" id="parent-student-bbls">BBL</span>
+                            </div>
+                            <div class="info-item-parent">
+                                <span class="info-label">Hafalan Terakhir:</span>
+                                <span class="info-val" id="parent-student-latest-hifdz">QS. Al-Baqarah: 1-10</span>
+                            </div>
+                            <div class="info-item-parent">
+                                <span class="info-label">Murojaah Terakhir:</span>
+                                <span class="info-val" id="parent-student-latest-murojaah">QS. An-Naziat: 1-20</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Card: Today's Mutabaah & Daily Status Checklist -->
+                    <div class="card bg-cream">
+                        <h3 id="parent-today-date-title">Progres Hari Ini (17 April 2026)</h3>
+                        <p class="card-subtitle">Setoran harian dan kehadiran santri hari ini</p>
+                        
+                        <div class="today-status-parent">
+                            <!-- Ziyadah Status Row -->
+                            <div class="status-row-parent">
+                                <div class="status-indicator-parent" id="parent-ziyadah-status-icon">
+                                    <!-- Green checkmark or Red X -->
+                                </div>
+                                <div class="status-text-parent">
+                                    <div class="status-title-parent">Setoran Ziyadah (Hafalan Baru)</div>
+                                    <div class="status-desc-parent" id="parent-ziyadah-status-desc">Belum melakukan setoran ziyadah hari ini.</div>
+                                </div>
+                            </div>
+                            <!-- Murojaah Status Row -->
+                            <div class="status-row-parent mt-2">
+                                <div class="status-indicator-parent" id="parent-murojaah-status-icon">
+                                    <!-- Green checkmark or Red X -->
+                                </div>
+                                <div class="status-text-parent">
+                                    <div class="status-title-parent">Setoran Murojaah (Hafalan Lama)</div>
+                                    <div class="status-desc-parent" id="parent-murojaah-status-desc">Belum melakukan setoran murojaah hari ini.</div>
+                                </div>
+                            </div>
+                            <!-- Adab & Absensi -->
+                            <div class="status-row-parent mt-2">
+                                <div class="status-indicator-parent status-icon-adab">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="status-text-parent">
+                                    <div class="status-title-parent">Kehadiran & Adab</div>
+                                    <div class="status-desc-parent" id="parent-attendance-status-desc">Kehadiran: Hadir | Adab: Mumtaz (A)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Table for Parents (Read-only) -->
+                <div class="card bg-cream mt-3">
+                    <h2>Riwayat Pencatatan Pekan Ini (14-17 April 2026)</h2>
+                    <p class="card-subtitle">Laporan harian mutabaah santri dalam bentuk tabel historis (Hanya Lihat)</p>
+                    <div class="reminder-table-container">
+                        <table class="reminder-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Kehadiran</th>
+                                    <th>Ziyadah (Hafalan Baru)</th>
+                                    <th>Murojaah (Hafalan Lama)</th>
+                                    <th>Adab</th>
+                                </tr>
+                            </thead>
+                            <tbody id="parent-history-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Komisi Al Quran. Desain modern premium terintegrasi spreadsheet.</p>
+        </div>
+    </footer>
+
+    <!-- Script files -->
+    <script src="app.js"></script>
+</body>
+</html>
